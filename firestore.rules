@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: configuracoes
+    // Document ID: geral
+    // Fields: brandName, primaryColor, logo, adminPassword, hairPassword, 
+    //         makeupPassword, nailsPassword, holidays, workingHours, etc.
+    //
+    // Collection: categorias
+    // Document ID: auto-generated
+    // Fields: title, order
+    //
+    // Collection: produtos
+    // Document ID: auto-generated
+    // Fields: title, description, price, duration, department, image, categoryId, isActive
+    //
+    // Collection: pedidos
+    // Document ID: auto-generated
+    // Fields: customerName, phone, appointmentDate, items, total, status, createdAt
+    //
+    // Collection: acompanhamentos
+    // Document ID: auto-generated
+    // Fields: name, price
+    //
+    // Collection: clientes_historico
+    // Document ID: auto-generated
+    // Fields: name, phone, formulas (array of objects)
+    //
+    // ===============================================================
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Since we use anonymous auth for the admin panel, 
+    // we assume anyone authenticated is an authorized admin/sector manager.
+    // In a more strict environment, we would check for specific UIDs or roles.
+    function isAdmin() {
+      return isAuthenticated();
+    }
+
+    // Public collections (Read access for everyone, Write for Admin)
+    match /configuracoes/{configId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categorias/{catId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /produtos/{prodId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /acompanhamentos/{sideId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders (Create for everyone, Full Access for Admin)
+    match /pedidos/{orderId} {
+      allow read: if isAdmin();
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    // Customer Records (Admin only)
+    match /clientes_historico/{recordId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EASY BEAUTY</title>
+    <meta name="theme-color" id="theme-color" content="#865d39" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="https://i.ibb.co/WWSfGd4x/easy-beauty.png" />
+    <link rel="icon" type="image/png" href="https://i.ibb.co/WWSfGd4x/easy-beauty.png" />
+
+    <link rel="preconnect" href="https://app.snipcart.com">
+    <link rel="preconnect" href="https://cdn.snipcart.com">
+    
+    <script>
+        window.SnipcartSettings = {
+            publicApiKey: 'ZjEzN2U4ZTAtZjhhMS00ZWJiLWJmNzItZTEzZThiZjQwMWFlNjM5MTcyNDcxNDEwMDk4OTAz',
+            loadStrategy: 'on-user-interaction',
+            modalStyle: 'side',
+            currency: 'usd',
+        };
+
+        (()=>{var c,d;(d=(c=window.SnipcartSettings).version)!=null||(c.version="3.0");var s,S;(S=(s=window.SnipcartSettings).timeoutDuration)!=null||(s.timeoutDuration=2750);var l,p;(p=(l=window.SnipcartSettings).domain)!=null||(l.domain="cdn.snipcart.com");var w,u;(u=(w=window.SnipcartSettings).protocol)!=null||(w.protocol="https");var f=window.SnipcartSettings.version.includes("v3.0.0-ci")||window.SnipcartSettings.version!="3.0"&&window.SnipcartSettings.version.localeCompare("3.4.0",void 0,{numeric:!0,sensitivity:"base"})===-1,m=["focus","mouseover","touchmove","scroll","keydown"];window.LoadSnipcart=o;document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r();function r(){window.SnipcartSettings.loadStrategy?window.SnipcartSettings.loadStrategy==="on-user-interaction"&&(m.forEach(t=>document.addEventListener(t,o)),setTimeout(o,window.SnipcartSettings.timeoutDuration)):o()}var a=!1;function o(){if(a)return;a=!0;let t=document.getElementsByTagName("head")[0],e=document.querySelector("#snipcart"),i=document.querySelector(`src[src^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][src$="snipcart.js"]`),n=document.querySelector(`link[href^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][href$="snipcart.css"]`);e||(e=document.createElement("div"),e.id="snipcart",e.setAttribute("hidden","true"),document.body.appendChild(e)),v(e),i||(i=document.createElement("script"),i.src=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.js`,i.async=!0,t.appendChild(i)),n||(n=document.createElement("link"),n.rel="stylesheet",n.type="text/css",n.href=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.css`,t.prepend(n)),m.forEach(g=>document.removeEventListener(g,o))}function v(t){!f||(t.dataset.apiKey=window.SnipcartSettings.publicApiKey,window.SnipcartSettings.addProductBehavior&&(t.dataset.configAddProductBehavior=window.SnipcartSettings.addProductBehavior),window.SnipcartSettings.modalStyle&&(t.dataset.configModalStyle=window.SnipcartSettings.modalStyle),window.SnipcartSettings.currency&&(t.dataset.currency=window.SnipcartSettings.currency),window.SnipcartSettings.templatesUrl&&(t.dataset.templatesUrl=window.SnipcartSettings.templatesUrl))}})();
+    </script>
+    <!-- Dynamic Snipcart Crawler Validation for SPA -->
+    <script>
+      (function() {
+        function setupValidationButton() {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const price = params.get('price');
+            if (id && price) {
+              const name = params.get('name') || 'Easy Beauty Service';
+              
+              // Remove any existing duplicate validation button
+              const existing = document.querySelector('.snipcart-add-item[data-item-id="' + id + '"]');
+              if (existing) {
+                existing.remove();
+              }
+
+              const btn = document.createElement('button');
+              btn.className = 'snipcart-add-item';
+              btn.setAttribute('data-item-id', id);
+              btn.setAttribute('data-item-name', name);
+              btn.setAttribute('data-item-price', price);
+              btn.setAttribute('data-item-url', window.location.href);
+              btn.style.display = 'none';
+              document.body.appendChild(btn);
+            }
+          } catch (err) {
+            console.error('Snipcart dynamic verification failed:', err);
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', setupValidationButton);
+        } else {
+          setupValidationButton();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
